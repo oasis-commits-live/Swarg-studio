@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StudioMainNavbar } from './components/StudioMainNavbar';
 import { StudioHero } from './components/StudioHero';
+import { StudioArtworkBand } from './components/StudioArtworkBand';
 import { StudioManifestoScroll } from './components/StudioManifestoScroll';
 import { GamesCatalogSection } from './components/GamesCatalogSection';
 import { StudioCraftSection } from './components/StudioCraftSection';
@@ -175,6 +176,7 @@ export default function App() {
               onNavigateSection={scrollToSection}
               onOpenSatyuga={openSatyuga}
             />
+            <StudioArtworkBand />
             <StudioManifestoScroll />
             <GamesCatalogSection
               onNavigateSection={scrollToSection}

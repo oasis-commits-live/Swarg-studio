@@ -13,9 +13,18 @@ export function StudioMainNavbar({
   const [scrolled, setScrolled] = useState(false);
   const [overDark, setOverDark] = useState(false);
 
+  const [overHero, setOverHero] = useState(true);
+
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
+      const heroEl = document.getElementById('top');
+      if (heroEl) {
+        const heroRect = heroEl.getBoundingClientRect();
+        setOverHero(heroRect.bottom > 72);
+      } else {
+        setOverHero(false);
+      }
       const darkEl = document.getElementById('handle-with-care');
       if (darkEl) {
         const rect = darkEl.getBoundingClientRect();
@@ -48,16 +57,20 @@ export function StudioMainNavbar({
     onOpenSatyuga();
   };
 
-  const useDarkChrome = overDark && !mobileOpen;
+  const useDarkChrome = (overHero || overDark) && !mobileOpen;
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 font-[family-name:var(--font-studio)] ${
-        useDarkChrome
+        overDark && !mobileOpen
           ? 'bg-[#111110]/85 backdrop-blur-md border-b border-white/10'
-          : scrolled || mobileOpen
-            ? 'bg-[#F5F4EF]/88 backdrop-blur-md border-b border-[#141413]/8'
-            : 'bg-transparent border-b border-transparent'
+          : overHero && !mobileOpen
+            ? scrolled
+              ? 'bg-[#120D09]/55 backdrop-blur-sm border-b border-white/10'
+              : 'bg-transparent border-b border-transparent'
+            : scrolled || mobileOpen
+              ? 'bg-[#F5F4EF]/90 backdrop-blur-md border-b border-[#141413]/8'
+              : 'bg-transparent border-b border-transparent'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-5 sm:px-10 lg:px-14">
@@ -65,18 +78,22 @@ export function StudioMainNavbar({
         <a
           href="#top"
           onClick={(e) => handleAnchor(e, 'top')}
-          className={`font-[family-name:var(--font-studio-display)] text-[17px] font-normal tracking-[0.015em] whitespace-nowrap shrink-0 hover:opacity-70 transition-all ${
-            useDarkChrome ? 'text-[#F5F4EF]' : 'text-[#141413]'
+          className={`font-[family-name:var(--font-studio-display)] text-[17px] font-normal tracking-[0.015em] whitespace-nowrap shrink-0 hover:opacity-75 transition-all ${
+            useDarkChrome ? 'text-[#FFFBF2]' : 'text-[#141413]'
           }`}
         >
-          Swarg Studios<span className={`font-[family-name:var(--font-studio)] font-bold ${useDarkChrome ? 'text-[#E8B229]' : 'text-[#D93829]'}`}>.</span>
+          Swarg Studios<span className={`font-[family-name:var(--font-studio)] font-bold ${useDarkChrome ? 'text-[#F4C456]' : 'text-[#D93829]'}`}>.</span>
         </a>
 
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Swarg Studios primary navigation"
           className={`hidden md:flex items-center gap-8 text-[14px] font-medium transition-colors ${
-            useDarkChrome ? 'text-[#A9A79F]' : 'text-[#5C5B55]'
+            overHero && !mobileOpen
+              ? 'text-[#EFE9DC]'
+              : useDarkChrome
+                ? 'text-[#A9A79F]'
+                : 'text-[#5C5B55]'
           }`}
         >
           <a
@@ -101,7 +118,11 @@ export function StudioMainNavbar({
             href="#handle-with-care"
             onClick={(e) => handleAnchor(e, 'handle-with-care')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors ${
-              useDarkChrome ? 'text-white' : 'hover:text-[#141413]'
+              overDark && !mobileOpen
+                ? 'text-white'
+                : useDarkChrome
+                  ? 'hover:text-white'
+                  : 'hover:text-[#141413]'
             }`}
           >
             Handle With Care
@@ -124,7 +145,7 @@ export function StudioMainNavbar({
             onClick={handleSatyuga}
             className={`hidden md:inline-flex h-10 items-center gap-2 rounded-full px-5 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors ${
               useDarkChrome
-                ? 'bg-[#F5F4EF] text-[#111110] hover:bg-[#E8B229]'
+                ? 'bg-[#FFFBF2] text-[#120D09] hover:bg-[#F4C456]'
                 : 'bg-[#141413] text-[#F5F4EF] hover:bg-[#D93829]'
             }`}
           >
@@ -142,7 +163,7 @@ export function StudioMainNavbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full border md:hidden transition-colors cursor-pointer ${
               useDarkChrome
-                ? 'border-white/20 text-[#F5F4EF] hover:border-white/50'
+                ? 'border-white/35 bg-black/20 text-[#FFFBF2] hover:border-white/70'
                 : 'border-[#141413]/15 text-[#141413] hover:border-[#141413]/40'
             }`}
           >
