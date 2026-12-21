@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Traditional Civilization";
+  src:
+    url("/fonts/TraditionalCivilization.otf") format("opentype"),
+    url("/fonts/TraditionalCivilization.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Samarkan";
+  src: url("/fonts/Samarkan.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-studio-display: "Traditional Civilization", "Cinzel", Georgia, serif;
+  --font-studio: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-monument: "Samarkan", "Cinzel", Georgia, serif;
+  --font-editorial: "Antonio", "Cinzel", sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@layer base {
+  html {
+    background-color: #f5f4ef;
+    color: #141413;
+    font-family: var(--font-studio);
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #f5f4ef;
+    color: #141413;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #d93829;
+    outline-offset: 2px;
+  }
+
+  .satyuga-theme *:focus-visible {
+    outline: 2px solid #e6a93c;
+    outline-offset: 2px;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Sculpted temple gold-leaf metallic lettering for monumental inscriptions */
+.kalp-gold-text {
+  background: linear-gradient(
+    180deg,
+    #fff7dd 0%,
+    #f5cc74 36%,
+    #d69329 72%,
+    #9f6114 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(13, 9, 6, 0.92))
+    drop-shadow(0 0 28px rgba(230, 169, 60, 0.32));
+}
+
+/* Subtle carved sandstone jaali lattice texture (ancient Indian architectural identity motif) */
+.kalp-jaali-bg {
+  background-color: #120c08;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(230, 169, 60, 0.08), transparent 58%),
+    url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D49B35' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z'/%3E%3Ccircle cx='36' cy='36' r='12'/%3E%3Cpath d='M36 18L54 36L36 54L18 36Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.kalp-stone-panel {
+  background: linear-gradient(180deg, #1d140d 0%, #140e09 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(230, 169, 60, 0.24),
+    inset 0 0 0 5px #140e09,
+    inset 0 0 0 6px rgba(230, 169, 60, 0.12),
+    0 18px 40px -20px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes kalp-chakra-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kalp-arrow-cue {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+.animate-chakra-slow {
+  animation: kalp-chakra-spin 64s linear infinite;
+}
+
+.animate-arrow-cue {
+  animation: kalp-arrow-cue 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.kalp-portrait-feather {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.72) 6%,
+    #000000 13%,
+    #000000 87%,
+    rgba(0, 0, 0, 0.72) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.72) 6%,
+    #000000 13%,
+    #000000 87%,
+    rgba(0, 0, 0, 0.72) 94%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chakra-slow,
+  .animate-arrow-cue {
+    animation: none;
+  }
+}

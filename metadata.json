@@ -1,0 +1,8 @@
+{
+  "name": "Asthra Studio — Game Development Agency",
+  "description": "Independent game development agency crafting original action-RPGs, real-time cinematics, and custom gameplay systems, featuring an interactive frame-by-frame scroll-scrubbed welcome showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

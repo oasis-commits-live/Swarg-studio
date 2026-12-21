@@ -1,0 +1,1163 @@
+# HANDLE WITH CARE
+## Master Game Design & Production Source of Truth
+**Version:** 2.1  
+**Status:** Milestone 1 completed — remaining game in production  
+**Development environment:** Figma Make  
+**Genre:** Physics-based rage platformer  
+**Perspective:** 2.5D, fixed side-biased 3D camera  
+**Difficulty:** Brutal  
+**Input:** Controller-first, with keyboard and mouse support
+
+---
+
+# 1. THE GAME'S CENTRAL PHILOSOPHY
+
+## The premise
+
+You are a delivery worker transporting an enormous, fragile sheet of glass through increasingly hostile environments.
+
+Your job sounds simple: carry the glass from the warehouse to its destination without breaking it.
+
+In reality, every doorway, staircase, slope, railing, narrow passage, moving object and unexpected change in elevation becomes a potential disaster.
+
+The glass is heavy. It has momentum. Your hands operate independently. Your movement affects the glass, and the glass affects your movement.
+
+You are not a superhero. You are an ordinary worker doing an absurdly difficult job.
+
+## The moat: earned suffering
+
+The suffering is not a side effect of the gameplay. The suffering IS the gameplay.
+
+HANDLE WITH CARE should be a game players remember because of how much effort, patience, precision and practice it takes to finish something that looks ridiculously simple.
+
+The player isn't just carrying a sheet of glass. They're fighting their own impatience, their instinct to rush, the physics, the environment and the consequences of every tiny mistake.
+
+The player should experience:
+- The frustration of almost making it through an obstacle and failing at the very end.
+- The anxiety of carrying damaged glass through another difficult section.
+- The regret of rushing through an area that required patience.
+- The tension of repositioning both hands before moving.
+- The difficulty of coordinating movement and hand controls simultaneously.
+- The exhaustion of repeating a long section after a mistake.
+- The satisfaction of eventually mastering something that initially seemed impossible.
+
+**The game must be long, demanding and unforgiving.**
+
+Good suffering is a difficult obstacle that requires observation, practice, patience and mastery.
+
+Bad suffering is random physics, invisible collisions, inconsistent controls, arbitrary damage or difficulty caused by bugs.
+
+We want the first, never the second.
+
+## The player experience
+
+The player should regularly think:
+- "I can definitely get through this."
+- "I should have moved slower."
+- "I almost had it."
+- "Why did I move the wrong way?"
+- "I need to figure out how to position my hands."
+- "I'm not restarting this entire thing again."
+- "One more attempt."
+- "I finally did it."
+
+---
+
+# 2. NON-NEGOTIABLE GAME DESIGN PILLARS
+
+### 2.1 Mastery over convenience
+The player must learn to control the character and glass through practice. Never automatically correct glass orientation or make difficult movements effortless.
+
+### 2.2 Physics with consequences
+Every movement should have physical consequences. Momentum, inertia, weight, collision forces and hand positioning must matter.
+
+### 2.3 Deliberate control complexity
+The player should have to coordinate several inputs at once. Body movement, hand positioning, glass orientation and environmental awareness should compete for attention.
+
+The control scheme should feel like operating a difficult physical object, not controlling a conventional platform character.
+
+### 2.4 Long-form difficulty
+The game must have enough stages, obstacles and interconnected challenges to feel like a substantial journey.
+
+### 2.5 Brutal but fair
+Every obstacle must be understandable. The player should be able to identify what went wrong after a failure.
+
+### 2.6 No artificial rescue
+No automatic glass stabilisation, invisible safety correction, forgiving collision system or unearned recovery mechanics.
+
+### 2.7 Failure is part of the entertainment
+Breaking the glass should feel consequential. Failure should be quick to understand and satisfying to experience.
+
+### 2.8 Input reliability
+The game must never mistake difficult gameplay for unreliable controls. Every supported input must register consistently. Difficulty must come from the demands of the task, not broken input handling.
+
+---
+
+# 3. INPUT AND CONTROL SYSTEM
+
+## 3.1 Input philosophy
+
+The game must support both gaming controllers and keyboard/mouse.
+
+**Controller support must be treated as a first-class gameplay feature, not an optional afterthought.**
+
+The controller should provide a natural way to coordinate movement and manipulate the glass. However, it should not make the game easy.
+
+The player should have to learn how to use the controller effectively.
+
+Support:
+- Xbox-style controllers.
+- PlayStation-style controllers.
+- Standard PC gamepads supported by the browser/runtime.
+- Keyboard and mouse.
+- Configurable control bindings.
+
+Detect connected controllers and show their connection status.
+
+When a controller is connected, the game should offer the player the option to use it. Do not automatically force a switch in the middle of a run.
+
+## 3.2 Proposed controller layout
+
+The following is the initial controller mapping. It must be tested and tuned against the existing physics implementation.
+
+| Controller input | Action |
+|---|---|
+| Left stick | Move worker horizontally and within depth lane |
+| Right stick left/right | Control left and right hand height independently |
+| Left trigger | Lower/adjust left-hand grip |
+| Left bumper | Raise/adjust left-hand grip |
+| Right trigger | Lower/adjust right-hand grip |
+| Right bumper | Raise/adjust right-hand grip |
+| A / Cross | Brace temporarily |
+| B / Circle | Crouch |
+| Y / Triangle | Interact / context action |
+| X / Square | Context action / grip adjustment where required |
+| Left stick click | Toggle careful movement mode |
+| Right stick click | Contextual precision action |
+| Start / Options | Pause |
+| D-pad | Menu navigation and optional quick control selection |
+
+The controller layout may be adjusted if testing shows that a different arrangement provides better simultaneous control.
+
+The essential requirement is that the player can move the body while independently adjusting both hands.
+
+Do not reduce the game to one button for moving the glass.
+
+## 3.3 Keyboard and mouse layout
+
+Retain the existing controls as the baseline:
+
+| Input | Action |
+|---|---|
+| A / D | Move left / right |
+| W / S | Move within the restricted depth lane |
+| Q / E | Raise / lower left hand |
+| U / O | Raise / lower right hand |
+| Space | Temporarily brace |
+| Shift | Crouch |
+| R | Restart |
+| Esc | Pause |
+
+### Mouse integration
+
+Mouse controls should add a second layer of precision rather than replacing the keyboard controls.
+
+Proposed mouse functions:
+- Mouse movement can control a selected hand or grip target during designated precision sections.
+- Mouse wheel can adjust grip positioning or a contextual mechanical setting.
+- Mouse click can confirm interactions and operate environmental mechanisms.
+- A deliberate input mode should prevent accidental mouse movement from affecting the glass during normal movement.
+
+Mouse input must be configurable.
+
+Do not make mouse movement unexpectedly rotate or move the glass during normal gameplay.
+
+The player should be able to use keyboard and mouse together without input conflicts.
+
+## 3.4 Make body movement harder to master
+
+The current trial's body movement felt too easy.
+
+The combination of Q/E, U/O and W/S made it relatively simple to move the worker and manage the glass.
+
+This needs to become more demanding.
+
+The worker should feel physically awkward to operate while carrying an oversized sheet of glass.
+
+Introduce the following movement characteristics:
+
+**A. Momentum-based movement**
+- The worker should not immediately reach full speed.
+- Acceleration and deceleration should require time.
+- Sudden direction changes should be difficult.
+- The worker should have a meaningful stopping distance.
+- The glass should continue responding to the worker's momentum.
+
+**B. Carrying-state movement**
+- Movement should feel different while carrying the glass compared with standing still.
+- Heavy glass should affect turning, acceleration and stopping.
+- Crouching should alter the worker's centre of mass and glass clearance.
+- Moving while making major hand adjustments should demand more coordination.
+
+**C. Restricted movement**
+- W/S movement should remain constrained to a deliberate depth lane.
+- Some environments should provide very little room for depth correction.
+- Turning should require the player to plan the glass's orientation before moving.
+- The worker should not be able to move freely in every direction at full speed.
+
+**D. Precision movement**
+- Some sections should reward very small, deliberate adjustments.
+- A careful movement mode may reduce movement speed while improving fine positioning.
+- It must not automatically stabilise or reposition the glass.
+- The player must still operate both hands manually.
+
+**E. Movement and hand coordination**
+- The player should frequently need to move the worker while adjusting one or both hands.
+- Some obstacles should require body movement and asymmetric hand positioning simultaneously.
+- The player should have to choose whether to move, correct the glass or wait for momentum to settle.
+
+Do not simply make movement sluggish or unresponsive. The character must remain controllable.
+
+The difficulty should come from managing inertia, coordination, spatial constraints and competing tasks.
+
+## 3.5 Deliberate control confusion
+
+The game should occasionally put the player in situations where their usual control habits stop working well.
+
+Examples:
+- A narrow turn where the player must move the body and lower one hand simultaneously.
+- A staircase where the player needs to reposition the glass while maintaining forward movement.
+- A passage where the player must reverse their usual hand-adjustment sequence.
+- A low opening where the player must crouch, move slowly and adjust the glass.
+- A platform where the player must stop completely before making a precise hand correction.
+
+The player should sometimes panic and make the wrong input.
+
+However:
+- Controls must always remain consistent.
+- Inputs must never randomly reverse.
+- The game must not secretly change button mappings.
+- The game must not introduce fake input lag.
+- Input feedback must remain reliable.
+
+**Make the player confused by the physical problem, not by a broken control scheme.**
+
+---
+
+# 4. CONTROLLER SETTINGS AND ACCESSIBILITY
+
+Add a dedicated Controls section to Settings.
+
+Required options:
+
+### Input device
+- Automatic detection.
+- Controller.
+- Keyboard and mouse.
+
+### Controller settings
+- Button remapping.
+- Stick dead-zone adjustment.
+- Stick sensitivity.
+- Trigger sensitivity where supported.
+- Vibration on/off.
+- Vibration intensity.
+- Invert vertical stick axis.
+- Input display preference.
+
+### Keyboard and mouse settings
+- Rebind all gameplay keys.
+- Mouse sensitivity.
+- Invert mouse axis where relevant.
+- Mouse precision mode.
+- Input display preference.
+
+### Gameplay feedback
+- Show current input prompts.
+- Show controller connection state.
+- Show brief control reminders.
+- Optional control practice area.
+
+Settings must persist between sessions.
+
+Do not show controller button prompts while keyboard/mouse mode is active, or vice versa.
+
+When a controller disconnects:
+- Pause or safely suspend gameplay if necessary.
+- Display a clear reconnection prompt.
+- Do not allow the character to continue moving because of a stuck input state.
+- Resume only when the player is ready.
+
+The game should correctly handle switching input devices without losing the player's current state.
+
+---
+
+# 5. CORE GAMEPLAY SYSTEM
+
+## 5.1 Character movement
+
+The player controls a delivery worker carrying a large sheet of glass.
+
+Movement must have weight and inertia. The player should need to anticipate movement rather than simply react to it.
+
+## 5.2 Independent hand control
+
+The left and right hands operate independently.
+
+The player must be able to:
+- Raise one hand while lowering the other.
+- Tilt the glass.
+- Correct uneven positioning.
+- Adjust the glass before entering tight spaces.
+- Maintain balance while moving.
+- Recover from awkward orientation.
+
+Do not simplify this into a single glass rotation control.
+
+## 5.3 Glass physics
+
+The glass must have:
+- Significant mass.
+- Linear momentum.
+- Angular momentum.
+- Inertia.
+- Collision response.
+- Friction.
+- Realistic movement constraints.
+- Independent hand attachment points.
+- Visible damage.
+- A physical breaking system.
+
+The glass must not instantly follow the player's hands.
+
+## 5.4 Damage and breakage
+
+The glass begins at 100% integrity.
+
+| Integrity | Condition |
+|---|---|
+| 100–75% | Minor damage |
+| 74–50% | Visible cracks |
+| 49–25% | Severe structural damage |
+| 24–1% | Critical, highly fragile |
+| 0% | Shattered |
+
+Damage should be based on meaningful physical events, including impact velocity, force, contact location and repeated collisions.
+
+When the glass breaks:
+- Show a convincing shattering animation.
+- Spawn controlled fragments.
+- Play an impact and breaking sound.
+- Trigger failure.
+- Allow the player to restart.
+
+Do not use random damage.
+
+---
+
+# 6. PUZZLES AND MID-RUN CHALLENGES
+
+## 6.1 Why puzzles exist
+
+The game must not become a simple sequence of corridors.
+
+Introduce physical and environmental puzzles that interrupt the player's rhythm, make them stop and think, and sometimes force them to manipulate the environment before continuing.
+
+These puzzles should create additional pressure without becoming unrelated mini-games.
+
+The glass must remain central to every puzzle.
+
+The player should have to figure out how to move the glass, operate a mechanism, create clearance or manipulate an obstacle.
+
+## 6.2 Puzzle categories
+
+### A. Clearance puzzles
+The player must create enough space for the glass to pass.
+
+Examples:
+- Move a pallet to open a route.
+- Rotate the glass through an unusual opening.
+- Temporarily move an obstruction.
+- Find the correct orientation to pass between two supports.
+
+### B. Mechanical puzzles
+The player must operate an environmental mechanism while managing the glass.
+
+Examples:
+- Open a heavy shutter.
+- Operate a manual lift control.
+- Hold a door open while positioning the glass.
+- Use a lever to move a platform.
+- Operate a manual pulley or winch.
+
+### C. Spatial puzzles
+The player must understand the shape and dimensions of the glass.
+
+Examples:
+- Pass through an opening that is wider at one height than another.
+- Navigate a corner where the glass must be tilted and shifted.
+- Rotate the glass within a restricted area.
+- Choose the correct path through an arrangement of structural supports.
+
+### D. Timing puzzles
+The player must learn the rhythm of a predictable mechanism.
+
+Examples:
+- A construction lift moves between two positions.
+- A shutter remains open for a fixed duration.
+- A moving platform creates a temporary route.
+- A rotating industrial fan creates a predictable wind cycle.
+
+### E. Endurance puzzles
+The player must maintain a difficult position for an extended period.
+
+Examples:
+- Hold the glass at an angle while slowly moving through a passage.
+- Keep both hands in carefully adjusted positions while crossing uneven ground.
+- Carry the glass through a long narrow corridor without making contact.
+
+## 6.3 Puzzle design rules
+
+Every puzzle must:
+- Be physically integrated into the environment.
+- Require the player to use the game's existing mechanics.
+- Have a visible objective.
+- Have a consistent solution.
+- Allow the player to learn through experimentation.
+- Create meaningful risk to the glass.
+- Avoid arbitrary hidden solutions.
+
+Do not add generic key-and-lock puzzles or unrelated symbol-matching mini-games unless they directly support the delivery premise.
+
+Some puzzles should take several attempts to understand.
+
+Others should require a combination of precise controls and timing.
+
+The player should sometimes be stalled for several minutes because they cannot immediately figure out how to get the glass through.
+
+## 6.4 Puzzle placement across the journey
+
+| Stage | Puzzle concept |
+|---|---|
+| Warehouse | Reposition a pallet to create a route |
+| Loading Bay | Operate a shutter while managing the glass |
+| Staircase | Find the correct orientation at a narrow landing |
+| Back Alley | Navigate pipes and a manually movable obstruction |
+| Street | Use a temporary route around a blocked crossing |
+| Service Passage | Solve a difficult glass-orientation passage |
+| Construction Site | Operate a lift or movable platform |
+| Unfinished Building | Navigate a sequence of structural openings |
+| Rooftop | Time movement around predictable wind and machinery |
+| Final Delivery | Align and install the glass without automatic assistance |
+
+## 6.5 Controlled frustration
+
+Puzzles should interrupt the player's rhythm.
+
+A player who has become comfortable moving through a stage should occasionally reach a challenge that forces them to stop, observe and experiment.
+
+Use this rhythm:
+1. Let the player build confidence.
+2. Introduce a new physical complication.
+3. Make the solution difficult to recognise immediately.
+4. Let the player experiment and fail.
+5. Provide enough environmental feedback to understand the solution.
+6. Require careful execution.
+
+The game should not explain every solution immediately.
+
+However, it must not hide essential information behind invisible interactions.
+
+---
+
+# 7. GAME LENGTH AND DIFFICULTY STRUCTURE
+
+## 7.1 Intended experience
+
+HANDLE WITH CARE must be a long-form rage game.
+
+Initial production target:
+- Approximately 10 substantial stages.
+- Multiple obstacle sequences within each stage.
+- A mixture of short technical challenges and long endurance sections.
+- Increasingly difficult combinations of previously introduced mechanics.
+- Mid-run physical puzzles.
+- Long sections where maintaining control matters more than speed.
+
+Initial pacing targets:
+
+| Stage | Target first-clear time |
+|---|---:|
+| Briefing and tutorial | 5–10 minutes |
+| Warehouse | 15–25 minutes |
+| Loading Bay | 10–20 minutes |
+| Staircase | 20–35 minutes |
+| Back Alley | 15–25 minutes |
+| Street | 20–30 minutes |
+| Service Passage | 15–25 minutes |
+| Construction Site | 25–40 minutes |
+| Unfinished Building | 20–35 minutes |
+| Rooftop | 20–35 minutes |
+| Final Delivery | 15–30 minutes |
+
+These are pacing targets to validate through playtesting, not artificial timers or mandatory minimum durations.
+
+## 7.2 How to make the game longer without padding
+
+Build difficulty through:
+1. Precision.
+2. Endurance.
+3. Momentum.
+4. Elevation.
+5. Spatial awareness.
+6. Environmental pressure.
+7. Compound challenges.
+8. Physical puzzles.
+9. Control coordination.
+10. Consequences.
+
+Do not simply make corridors longer or repeat the same obstacle.
+
+---
+
+# 8. COMPLETE GAME JOURNEY
+
+The game contains a connected delivery journey from a warehouse to the final installation location.
+
+## STAGE 0 — THE BRIEFING
+
+Introduce the premise and controls.
+
+Environment:
+- Small industrial office.
+- Delivery paperwork.
+- Worker near a warehouse entrance.
+- Glass transport assignment.
+
+Keep the briefing short. Introduce controller and keyboard/mouse prompts based on the active input device.
+
+## STAGE 1 — THE WAREHOUSE
+
+Purpose: Establish control mastery.
+
+Environment:
+- Industrial warehouse.
+- Storage racks.
+- Pallets and boxes.
+- Glass storage racks.
+- Concrete floors.
+- Loading area.
+
+Obstacles:
+1. Pick up the glass.
+2. Learn independent hand controls.
+3. Walk through a wide storage aisle.
+4. Pass a narrow gap.
+5. Navigate around pallets.
+6. Move through an obstructed doorway.
+7. Pass a low hanging obstruction.
+8. Reach the loading area.
+
+Add a simple pallet repositioning puzzle.
+
+The first stage must already demand attention. Do not make it trivial.
+
+## STAGE 2 — THE LOADING BAY
+
+Purpose: Introduce elevation and changing momentum.
+
+Environment:
+- Loading dock.
+- Delivery trucks.
+- Metal shutters.
+- Concrete ramps.
+- Uneven ground.
+
+Obstacles:
+1. Cross the loading bay.
+2. Navigate a sloped ramp.
+3. Operate a partially lowered shutter.
+4. Move around a parked truck.
+5. Navigate uneven ground.
+6. Transition from ramp to flat surface.
+7. Exit through the loading gate.
+
+Add a manual shutter mechanism that forces the player to coordinate interaction and glass positioning.
+
+## STAGE 3 — THE STAIRCASE
+
+Purpose: Create the first major endurance and precision test.
+
+Environment:
+- Narrow stairwell.
+- Concrete steps.
+- Metal railings.
+- Low ceilings.
+- Small landings.
+- Tight 90-degree turns.
+
+Obstacles:
+1. Align the glass with the stairwell.
+2. Climb the first flight.
+3. Navigate a landing.
+4. Turn through a narrow corner.
+5. Continue through a longer flight.
+6. Pass a low ceiling.
+7. Navigate another landing.
+8. Reach the top floor.
+
+The player must manage elevation, hand coordination and stopping distance.
+
+This should be one of the first sections where the player genuinely questions whether they can finish the game.
+
+## STAGE 4 — THE BACK ALLEY
+
+Purpose: Introduce tight environments and environmental obstacles.
+
+Environment:
+- Narrow urban alley.
+- Garbage bins.
+- Pipes.
+- AC units.
+- Hanging cables.
+- Uneven pavement.
+
+Obstacles:
+1. Navigate around bins.
+2. Pass wall-mounted AC units.
+3. Avoid hanging cables.
+4. Move around pipes.
+5. Cross uneven ground.
+6. Pass a narrow service entrance.
+7. Navigate a tight corner.
+
+Include a movable obstruction that forces the player to figure out a new route.
+
+## STAGE 5 — THE STREET
+
+Purpose: Introduce environmental activity.
+
+Environment:
+- Urban street.
+- Pavements.
+- Curbs.
+- Parked vehicles.
+- Vendors.
+- Pedestrians.
+- Road barriers.
+
+Obstacles:
+1. Exit the alley.
+2. Navigate around street vendors.
+3. Cross a curb.
+4. Move around parked vehicles.
+5. Navigate a pedestrian crossing.
+6. Pass a road barrier.
+7. Cross a road section.
+8. Enter a narrow street-side passage.
+
+Add a route-selection puzzle where the player must identify a safe way around a blocked path.
+
+All pedestrians and vehicles must follow readable patterns. No random collisions.
+
+## STAGE 6 — THE SERVICE PASSAGE
+
+Purpose: Introduce tight spatial orientation puzzles.
+
+Environment:
+- Narrow maintenance passage.
+- Exposed pipes.
+- Electrical conduits.
+- Utility doors.
+- Low ceilings.
+
+Obstacles:
+1. Enter the passage.
+2. Navigate an extremely narrow opening.
+3. Adjust glass orientation around exposed pipes.
+4. Pass a low ceiling.
+5. Move through a tight corner.
+6. Navigate an offset doorway.
+7. Exit into the construction site.
+
+Some passages should require near-perfect positioning and asymmetric hand control.
+
+## STAGE 7 — THE CONSTRUCTION SITE
+
+Purpose: Introduce moving machinery and elevated paths.
+
+Environment:
+- Scaffolding.
+- Metal platforms.
+- Construction equipment.
+- Temporary walkways.
+- Lifts.
+- Building materials.
+
+Obstacles:
+1. Navigate construction materials.
+2. Pass scaffolding supports.
+3. Cross a temporary platform.
+4. Avoid a moving lift.
+5. Navigate an elevated walkway.
+6. Pass through a scaffold opening.
+7. Operate a mechanical lift or platform.
+8. Reach the unfinished building.
+
+The player must learn machinery patterns and solve a physical route puzzle.
+
+## STAGE 8 — THE UNFINISHED BUILDING
+
+Purpose: Combine all major mechanics.
+
+Environment:
+- Exposed concrete floors.
+- Structural columns.
+- Open window spaces.
+- Temporary stairs.
+- Elevator shafts.
+- Construction materials.
+
+Obstacles:
+1. Enter the building.
+2. Navigate structural columns.
+3. Pass through an incomplete doorway.
+4. Cross a temporary floor section.
+5. Navigate exposed structural edges.
+6. Pass an elevator shaft.
+7. Climb temporary stairs.
+8. Navigate an awkward corner.
+9. Reach rooftop access.
+
+Use compound challenges involving movement, glass orientation, timing and physical puzzle-solving.
+
+## STAGE 9 — THE ROOFTOP
+
+Purpose: Create the final endurance challenge.
+
+Environment:
+- Water tanks.
+- Ventilation units.
+- Satellite dishes.
+- Rooftop structures.
+- Ledges.
+- Wind exposure.
+
+Obstacles:
+1. Exit onto the rooftop.
+2. Navigate water tanks.
+3. Pass ventilation equipment.
+4. Move around satellite dishes.
+5. Cross a narrow rooftop path.
+6. Navigate wind-exposed areas.
+7. Pass rooftop structures.
+8. Approach the final delivery location.
+
+Wind must have visible cues and predictable patterns.
+
+## STAGE 10 — FINAL DELIVERY
+
+Purpose: Make success genuinely earned.
+
+Environment:
+- Destination building.
+- Installation room.
+- Large window or glass installation opening.
+- Prepared installation frame.
+
+Obstacles:
+1. Approach the destination.
+2. Align the glass with the opening.
+3. Rotate it into the correct orientation.
+4. Navigate the final narrow opening.
+5. Lower it into the installation frame.
+6. Maintain a stable position for confirmation.
+
+Do not automatically snap the glass into position.
+
+Display:
+
+**DELIVERY COMPLETE.**
+
+Keep the ending quiet and let the player appreciate the achievement.
+
+---
+
+# 9. DIFFICULTY CURVE
+
+| Phase | Difficulty focus |
+|---|---|
+| Warehouse | Learn movement, hands and glass weight |
+| Loading Bay | Slopes, momentum and interaction |
+| Staircase | Elevation and coordination |
+| Back Alley | Tight spaces and orientation |
+| Street | Environmental activity and route puzzles |
+| Service Passage | Extreme clearance |
+| Construction Site | Timing, machinery and elevation |
+| Unfinished Building | Compound challenges |
+| Rooftop | Endurance and environmental pressure |
+| Final Delivery | Total mastery |
+
+Later stages must combine several earlier mechanics simultaneously.
+
+The game should challenge both physical execution and the player's ability to plan.
+
+---
+
+# 10. FAILURE AND RESTART SYSTEM
+
+On glass breakage:
+- Stop gameplay.
+- Show the shattering effect.
+- Display the failure screen.
+- Explain the cause where possible.
+- Offer restart and return-to-menu options.
+
+Restart must reset:
+- Character position.
+- Glass position and orientation.
+- Hand positions.
+- Character and glass velocities.
+- Integrity and crack state.
+- Broken fragments.
+- Moving obstacles.
+- Environmental forces.
+- Stage-specific timers.
+- Camera position.
+- Puzzle states.
+
+Input handling must also reset cleanly:
+- Clear stuck movement states.
+- Clear held button states.
+- Reinitialise controller input.
+- Prevent accidental movement after restarting.
+- Preserve the player's selected control configuration.
+
+Brutal mode has no convenient checkpoints. Each stage restarts from its beginning after failure.
+
+Restarts must be fast and reliable.
+
+---
+
+# 11. VISUAL DIRECTION
+
+## Overall style
+Stylised industrial realism with a slightly absurd tone.
+
+## Camera
+- Fixed side-biased 3D perspective.
+- Side-on gameplay readability.
+- Slight environmental depth.
+- Camera follows the player.
+- Glass remains visible.
+- Obstacles ahead remain readable.
+- No unpredictable camera rotation.
+
+## Character
+An ordinary delivery worker.
+
+Animations should communicate:
+- Weight.
+- Struggle.
+- Balance.
+- Strain.
+- Recovery.
+- Frustration.
+
+## Environment
+Use concrete, metal, industrial paint, dust, scratches, construction materials and urban wear.
+
+Every stage should have a distinct visual identity.
+
+---
+
+# 12. AUDIO DIRECTION
+
+Important sounds:
+- Footsteps.
+- Glass movement.
+- Hand adjustments.
+- Glass creaking.
+- Light collisions.
+- Heavy impacts.
+- Cracking.
+- Shattering.
+- Construction machinery.
+- Wind.
+- City ambience.
+- Mechanical puzzle interactions.
+
+Use restrained music.
+
+Glass sounds should become increasingly stressful as integrity decreases.
+
+---
+
+# 13. UI AND GAME FLOW
+
+Required screens:
+1. Main menu.
+2. Stage introduction.
+3. Gameplay HUD.
+4. Pause screen.
+5. Failure screen.
+6. Restart confirmation if required.
+7. Completion screen.
+8. Settings.
+9. Controls configuration.
+10. Controller connection prompt.
+
+Gameplay HUD:
+- Glass integrity.
+- Damage state.
+- Minimal control reminders.
+- Current input device indicators where useful.
+
+Settings must contain:
+- Input device selection.
+- Controller configuration.
+- Keyboard/mouse configuration.
+- Sensitivity and dead zones.
+- Vibration settings.
+- Input remapping.
+- Audio and display settings.
+
+Input prompts must update according to the active input device.
+
+---
+
+# 14. TECHNICAL PRODUCTION REQUIREMENTS
+
+## Development environment
+
+**Figma Make is the active development environment.**
+
+All new implementation instructions must target the existing Figma Make project.
+
+Google AI Studio is no longer part of the development workflow.
+
+## Existing implementation protection
+
+Milestone 1 has been completed according to the current project status.
+
+Before editing:
+1. Inspect the existing Figma Make project.
+2. Identify current architecture and files.
+3. Identify character movement.
+4. Identify hand controls.
+5. Identify glass physics.
+6. Identify camera behaviour.
+7. Identify restart behaviour.
+8. Identify current input handling.
+9. Identify incomplete or unstable systems.
+
+Classify features as:
+- Working.
+- Partially working.
+- Broken.
+- Not implemented.
+
+Do not rebuild working systems unnecessarily.
+
+Do not replace working physics with a visual imitation.
+
+## Input implementation requirements
+
+Implement a central input abstraction so the character and gameplay systems do not depend directly on individual keyboard or controller buttons.
+
+The input system should:
+- Detect controller connections.
+- Read controller axes and buttons.
+- Support keyboard and mouse.
+- Support configurable bindings.
+- Apply configurable stick dead zones.
+- Apply sensitivity settings.
+- Handle controller disconnection.
+- Handle input-device switching.
+- Prevent stuck input states.
+- Update on-screen prompts.
+- Persist user settings.
+
+Do not assume that every controller uses the same physical button layout.
+
+Use the available browser/runtime gamepad support and validate actual controller behaviour in the target runtime.
+
+If a controller API is unavailable in the current Figma Make preview environment, document that limitation rather than pretending the feature is complete.
+
+## Suggested system architecture
+
+Extend existing systems where appropriate:
+
+- CharacterController
+- HandController
+- GlassPhysics
+- InputManager
+- ControllerInput
+- KeyboardMouseInput
+- InputSettingsManager
+- GlassIntegrityManager
+- DamageManager
+- GlassFractureRenderer
+- ShatterManager
+- CollisionManager
+- EnvironmentForceManager
+- MovingObstacleManager
+- PuzzleManager
+- InteractionManager
+- LevelManager
+- LevelTransitionManager
+- FailureManager
+- CompletionManager
+- CameraController
+- AudioManager
+- UIManager
+- SaveManager
+
+These are logical responsibilities, not instructions to create duplicate systems.
+
+Maintain stable physics timing and test any physics configuration changes.
+
+Keep collision geometry and visual geometry appropriately separated.
+
+---
+
+# 15. REMAINING PRODUCTION MILESTONES
+
+## Milestone 1 — Core Physics
+**Status: Completed according to current project status.**
+
+Inspect and validate. Do not rebuild unnecessarily.
+
+## Milestone 2 — Damage and Failure
+Implement impact-based damage, progressive cracks, shattering, fragments, failure and reliable restart.
+
+Acceptance: Collisions produce consistent damage and restart restores a clean state.
+
+## Milestone 3 — Controller and Input System
+Implement controller support, keyboard/mouse support, remapping, dead zones, sensitivity, vibration where supported and input-device switching.
+
+Acceptance:
+- A supported controller can complete a full stage.
+- Both hands can be controlled independently.
+- Body movement and hand movement can be used simultaneously.
+- Input prompts update correctly.
+- Disconnection does not leave stuck movement.
+- Keyboard/mouse remains fully functional.
+
+## Milestone 4 — Movement Difficulty and Control Mastery
+Refine movement acceleration, deceleration, momentum, stopping distance, depth constraints, crouching and simultaneous hand/body control.
+
+Acceptance:
+- Movement is harder to master than the original trial.
+- The player must coordinate multiple inputs.
+- The worker feels physically burdened by the glass.
+- Inputs remain responsive and consistent.
+- The difficulty comes from execution, not input bugs.
+
+## Milestone 5 — Warehouse and Loading Bay
+Build the first complete route, including the initial physical puzzles.
+
+## Milestone 6 — Staircase and Back Alley
+Build vertical navigation, tight turns, clearance challenges and movable obstacles.
+
+## Milestone 7 — Street and Service Passage
+Build moving environmental actors, route puzzles and extreme clearance challenges.
+
+## Milestone 8 — Construction Site and Unfinished Building
+Build machinery, scaffolding, elevated paths and compound obstacle sequences.
+
+## Milestone 9 — Rooftop and Final Delivery
+Build environmental forces, endurance sequences and the final installation challenge.
+
+## Milestone 10 — Polish and Release
+Implement audio, visual polish, performance optimisation, UI refinement, complete playthrough testing and Windows packaging when ready.
+
+**Production rule:** Work on one milestone at a time. Inspect, plan, implement, test, fix and validate before moving forward.
+
+---
+
+# 16. PLAYTESTING AND QUALITY CONTROL
+
+Test with people who have not seen the level before.
+
+Record:
+- Time to first completion.
+- Number of attempts.
+- Where players fail.
+- Damage sustained.
+- Which controls players struggle to coordinate.
+- Whether players understand why they failed.
+- Whether players improve over repeated attempts.
+- Whether a section feels difficult or broken.
+- Whether puzzles take meaningful thought.
+- Whether the controller layout feels natural after practice.
+- Whether players can use movement and both hands simultaneously.
+
+A good obstacle should produce learning.
+
+A good control challenge should make the player improve coordination over time.
+
+A good puzzle should make the player pause, experiment and discover a solution.
+
+If players repeatedly fail without understanding what happened, fix feedback or collision behaviour. Do not automatically make the obstacle easier.
+
+---
+
+# 17. WHAT WE MUST NEVER DO
+
+Never:
+- Automatically stabilise the glass.
+- Automatically correct glass orientation.
+- Reduce difficulty simply because the player fails.
+- Add random damage.
+- Make collisions inconsistent.
+- Add invisible obstacles.
+- Make moving obstacles random.
+- Add convenient checkpoints to brutal mode.
+- Replace physics with visual animations.
+- Stretch stages with empty corridors.
+- Repeat identical obstacles just to increase playtime.
+- Add upgrades that remove the core challenge.
+- Rebuild completed Milestone 1 systems without a demonstrated need.
+- Change controller mappings unexpectedly during gameplay.
+- Introduce fake input lag or unreliable controls.
+- Make mouse movement affect the glass unexpectedly.
+- Make puzzles depend on invisible interactions.
+- Implement multiple milestones at once without testing.
+- Sacrifice camera readability for visual spectacle.
+
+---
+
+# 18. DEFINITION OF A FINISHED GAME
+
+HANDLE WITH CARE is finished when:
+- The complete delivery journey is playable.
+- All 10 stages have distinct environments and meaningful challenges.
+- Controller support works reliably.
+- Keyboard and mouse support works reliably.
+- The player must master independent hand controls.
+- Movement requires coordination and deliberate control.
+- Glass weight and momentum matter throughout.
+- Damage and shattering are reliable.
+- Physical puzzles interrupt and enrich the journey.
+- Every stage has been playtested.
+- The difficulty curve is deliberate and escalating.
+- The experience is long and demanding without artificial padding.
+- Failures are understandable.
+- Restarts work reliably.
+- The final delivery requires genuine mastery.
+- The ending feels earned.
+
+## FINAL PRODUCT PRINCIPLE
+
+**Make the player work for every inch.**
+
+Make a simple-looking task become an unforgettable ordeal.
+
+The player should have to learn how to operate the worker, manage the glass, understand the environment and solve problems under pressure.
+
+Make the controls demanding, the journey long, the puzzles frustrating and the consequences real.
+
+But always make the game consistent.
+
+**HANDLE WITH CARE — It is not the glass that needs to be handled carefully. It is the entire journey.**
