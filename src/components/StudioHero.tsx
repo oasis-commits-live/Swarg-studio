@@ -56,7 +56,7 @@ export function StudioHero({
             </span>
           </h1>
           <p className="mt-4 max-w-2xl font-[family-name:var(--font-studio)] text-[17px] leading-[1.6] text-[#EFE9DC] sm:mt-6 sm:text-[20px] drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)]">
-            Making worlds from scratch — rooted in history, shaped by play.
+            Making games from India for the globe.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export function StudioHero({
           </div>
 
           <p className="text-[13px] font-medium tracking-[0.01em] text-[#DDD6C7]">
-            Handle With Care soon on itch.io · Satyuga under development
+            Made in India · Handle With Care soon on itch.io · Satyuga under development
           </p>
         </div>
       </div>

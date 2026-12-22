@@ -71,10 +71,10 @@
 .kalp-gold-text {
   background: linear-gradient(
     180deg,
-    #fff7dd 0%,
-    #f5cc74 36%,
-    #d69329 72%,
-    #9f6114 100%
+    #fff7dd 10%,
+    #f5cc74 40%,
+    #d69329 68%,
+    #9f6114 92%
   );
   -webkit-background-clip: text;
   background-clip: text;

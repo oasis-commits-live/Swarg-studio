@@ -35,7 +35,9 @@ interface ScrollVideoHeroProps {
 
 const TOTAL_FRAMES = VIDEO_SEQUENCE_CONFIG.totalFrames;
 const CONCURRENT_PRELOADERS = 10;
-const SWARG_LETTERS = ['S', 'w', 'a', 'r', 'g'] as const;
+const GATE_TITLE_PRIMARY = ['S', 'a', 't', 'y', 'u', 'g', 'a'] as const;
+const GATE_TITLE_SERIES = ['Y', 'u', 'g', ' ', 'I'] as const;
+const TOTAL_TITLE_CHARS = GATE_TITLE_PRIMARY.length + GATE_TITLE_SERIES.length + 1;
 const LANDING_PORTRAIT_ALIGN_X = computePortraitAlignX(0);
 
 export function ScrollVideoHero({
@@ -484,8 +486,8 @@ export function ScrollVideoHero({
   const subTitleOpacity = clamp01((gateReveal - 0.36) / 0.48);
   const ctaOpacity = clamp01((gateReveal - 0.58) / 0.42);
   const letterTrackingEm = isPortraitViewport
-    ? 0.08 * (1 - gateReveal)
-    : 0.12 * (1 - gateReveal);
+    ? 0.05 * (1 - gateReveal)
+    : 0.08 * (1 - gateReveal);
 
   // Play the active post-gate video in an endless sequential loop once revealed,
   // and cleanly pause/reset off-screen or pre-gate videos.
@@ -536,7 +538,7 @@ export function ScrollVideoHero({
       id="gateway"
       ref={sectionRef}
       data-testid="scroll-hero-runway"
-      aria-label="Swarg gateway sequence"
+      aria-label="Satyuga | Yug I gateway sequence"
       className="relative h-[380svh] sm:h-[460svh] md:h-[620vh] w-full bg-[#0D0906]"
     >
       <div
@@ -591,8 +593,11 @@ export function ScrollVideoHero({
               <ChakraWheelIcon className="h-5 w-5 text-[#E6A93C] drop-shadow-[0_2px_10px_rgba(13,9,6,0.9)]" />
               <span className="h-[1px] w-9 bg-gradient-to-l from-transparent to-[#E6A93C]/85" />
             </div>
-            <p className="mt-2 font-monument text-2xl font-normal leading-none tracking-normal text-[#F6E9CE] drop-shadow-[0_2px_10px_rgba(13,9,6,0.95)]">
-              Swarg
+            <p className="mt-1 inline-flex items-center font-monument text-[1.45rem] font-normal leading-[1.4] tracking-normal text-[#F6E9CE] py-1 drop-shadow-[0_2px_10px_rgba(13,9,6,0.95)]">
+              <span>Satyuga</span>
+              <span aria-hidden="true" className="mx-2.5 h-5 w-[1.5px] bg-gradient-to-b from-transparent via-[#E6A93C] to-transparent" />
+              <span className="sr-only"> | </span>
+              <span>Yug I</span>
             </p>
             <p className="mt-1 font-display text-[10px] tracking-[0.24em] text-[#D9C49F]/90 uppercase drop-shadow-[0_2px_8px_rgba(13,9,6,0.95)]">
               Original-IP Game Studio
@@ -760,7 +765,7 @@ export function ScrollVideoHero({
             </div>
 
             {/* Foreground Sculpted Monumental Title */}
-            <div className="relative z-10 flex max-w-4xl flex-col items-center">
+            <div className="relative z-10 flex w-full max-w-6xl flex-col items-center">
               {/* Studio Emblem Crest */}
               <div
                 style={{
@@ -774,29 +779,90 @@ export function ScrollVideoHero({
                 <span className="h-[1px] w-10 sm:w-20 bg-gradient-to-l from-transparent to-[#E6A93C]" />
               </div>
 
-              {/* Dynamic Per-Letter Sculpted Emergence of Swarg */}
-              <h1 className="mt-5 flex flex-col items-center">
+              {/* Dynamic Per-Letter Sculpted Emergence of Satyuga | Yug I */}
+              <h1
+                aria-label="Satyuga | Yug I"
+                className="mt-3 -mb-2 flex flex-col items-center justify-center sm:mt-4 sm:flex-row sm:items-center sm:gap-x-6 overflow-visible"
+              >
                 <span
+                  aria-hidden="true"
                   style={{
                     letterSpacing: `${letterTrackingEm.toFixed(3)}em`,
                     paddingLeft: `${letterTrackingEm.toFixed(3)}em`,
                   }}
-                  className="inline-flex items-baseline justify-center font-monument text-[clamp(3.35rem,13vw,8.2rem)] font-normal leading-none"
+                  className="inline-flex items-baseline justify-center font-monument text-[clamp(2.6rem,6.4vw,5.4rem)] font-normal leading-[1.35] whitespace-nowrap overflow-visible"
                 >
-                  {SWARG_LETTERS.map((letter, idx) => {
+                  {GATE_TITLE_PRIMARY.map((letter, idx) => {
+                    const startOffset = idx * (0.28 / Math.max(1, TOTAL_TITLE_CHARS - 1));
                     const letterProgress = clamp01(
-                      (gateReveal - idx * 0.05) / 0.62,
+                      (gateReveal - startOffset) / 0.62,
                     );
                     const yOffset = (1 - letterProgress) * 34;
                     const scale = 0.82 + letterProgress * 0.18;
                     return (
                       <span
-                        key={`${letter}-${idx}`}
+                        key={`p-${letter}-${idx}`}
                         style={{
                           opacity: letterProgress,
                           transform: `translate3d(0, ${yOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
                         }}
-                        className="kalp-gold-text inline-block will-change-transform"
+                        className="kalp-gold-text inline-block pt-[0.14em] pb-[0.38em] -mt-[0.14em] -mb-[0.38em] leading-[1.35] will-change-transform"
+                      >
+                        {letter}
+                      </span>
+                    );
+                  })}
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  style={{
+                    opacity: clamp01(
+                      (gateReveal -
+                        GATE_TITLE_PRIMARY.length *
+                          (0.28 / Math.max(1, TOTAL_TITLE_CHARS - 1))) /
+                        0.62,
+                    ),
+                    transform: `scaleY(${(0.4 + gateReveal * 0.6).toFixed(3)})`,
+                  }}
+                  className="hidden sm:inline-block h-[clamp(2.2rem,4.8vw,4.1rem)] w-[2.5px] bg-gradient-to-b from-transparent via-[#F5CC74] to-transparent shrink-0 drop-shadow-[0_0_12px_rgba(230,169,60,0.5)]"
+                />
+
+                <span
+                  aria-hidden="true"
+                  style={{
+                    letterSpacing: `${letterTrackingEm.toFixed(3)}em`,
+                    paddingLeft: `${letterTrackingEm.toFixed(3)}em`,
+                  }}
+                  className="mt-1 sm:mt-0 inline-flex items-baseline justify-center font-monument text-[clamp(2.35rem,6.4vw,5.4rem)] font-normal leading-[1.35] whitespace-nowrap overflow-visible"
+                >
+                  {GATE_TITLE_SERIES.map((letter, idx) => {
+                    const globalIdx = GATE_TITLE_PRIMARY.length + 1 + idx;
+                    const startOffset =
+                      globalIdx * (0.28 / Math.max(1, TOTAL_TITLE_CHARS - 1));
+                    const letterProgress = clamp01(
+                      (gateReveal - startOffset) / 0.62,
+                    );
+                    const yOffset = (1 - letterProgress) * 34;
+                    const scale = 0.82 + letterProgress * 0.18;
+                    if (letter === ' ') {
+                      return (
+                        <span
+                          key={`s-space-${idx}`}
+                          className="inline-block w-[0.34em]"
+                        >
+                          &nbsp;
+                        </span>
+                      );
+                    }
+                    return (
+                      <span
+                        key={`s-${letter}-${idx}`}
+                        style={{
+                          opacity: letterProgress,
+                          transform: `translate3d(0, ${yOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
+                        }}
+                        className="kalp-gold-text inline-block pt-[0.14em] pb-[0.38em] -mt-[0.14em] -mb-[0.38em] leading-[1.35] will-change-transform"
                       >
                         {letter}
                       </span>

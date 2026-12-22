@@ -11,8 +11,7 @@ export function StudioMainNavbar({
 }: StudioMainNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [overDark, setOverDark] = useState(false);
-
+  const [activeDarkSection, setActiveDarkSection] = useState<'hwc' | 'footer' | null>(null);
   const [overHero, setOverHero] = useState(true);
 
   useEffect(() => {
@@ -25,13 +24,21 @@ export function StudioMainNavbar({
       } else {
         setOverHero(false);
       }
-      const darkEl = document.getElementById('handle-with-care');
-      if (darkEl) {
-        const rect = darkEl.getBoundingClientRect();
-        setOverDark(rect.top <= 48 && rect.bottom >= 48);
-      } else {
-        setOverDark(false);
-      }
+      const darkHwc = document.getElementById('handle-with-care');
+      const darkFooter = document.getElementById('contact');
+      const isOverHwc = darkHwc
+        ? (() => {
+            const rect = darkHwc.getBoundingClientRect();
+            return rect.top <= 48 && rect.bottom >= 48;
+          })()
+        : false;
+      const isOverFooter = darkFooter
+        ? (() => {
+            const rect = darkFooter.getBoundingClientRect();
+            return rect.top <= 48 && rect.bottom >= 48;
+          })()
+        : false;
+      setActiveDarkSection(isOverFooter ? 'footer' : isOverHwc ? 'hwc' : null);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -57,13 +64,14 @@ export function StudioMainNavbar({
     onOpenSatyuga();
   };
 
+  const overDark = activeDarkSection !== null;
   const useDarkChrome = (overHero || overDark) && !mobileOpen;
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 font-[family-name:var(--font-studio)] ${
         overDark && !mobileOpen
-          ? 'bg-[#111110]/85 backdrop-blur-md border-b border-white/10'
+          ? 'bg-[#0B0A07]/85 backdrop-blur-md border-b border-white/10'
           : overHero && !mobileOpen
             ? scrolled
               ? 'bg-[#120D09]/55 backdrop-blur-sm border-b border-white/10'
@@ -118,7 +126,7 @@ export function StudioMainNavbar({
             href="#handle-with-care"
             onClick={(e) => handleAnchor(e, 'handle-with-care')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors ${
-              overDark && !mobileOpen
+              activeDarkSection === 'hwc' && !mobileOpen
                 ? 'text-white'
                 : useDarkChrome
                   ? 'hover:text-white'
@@ -131,7 +139,11 @@ export function StudioMainNavbar({
             href="#contact"
             onClick={(e) => handleAnchor(e, 'contact')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors ${
-              useDarkChrome ? 'hover:text-white' : 'hover:text-[#141413]'
+              activeDarkSection === 'footer' && !mobileOpen
+                ? 'text-white'
+                : useDarkChrome
+                  ? 'hover:text-white'
+                  : 'hover:text-[#141413]'
             }`}
           >
             Contact

@@ -71,10 +71,10 @@ export function StudioFooter({
               </a>
             ))}
             <a
-              href="mailto:press@swarg.studio"
+              href="mailto:studioswarg@gmail.com"
               className="hover:text-[#F7C664] transition-colors"
             >
-              press@swarg.studio
+              studioswarg@gmail.com
             </a>
           </nav>
         </div>

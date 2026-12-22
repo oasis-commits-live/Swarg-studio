@@ -33,9 +33,9 @@ export function GamesCatalogSection({
             </h2>
           </div>
           <p className="max-w-md text-[16px] leading-[1.68] text-[#353430]">
-            Swarg Studios builds games simply for the joy of playing them.
-            Handle With Care launches first on itch.io soon, with Satyuga also
-            coming soon as it continues development.
+            Swarg Studios makes original games from India for players around the
+            globe—built simply for the joy of playing them. Handle With Care
+            launches first on itch.io soon, with Satyuga also on the way.
           </p>
         </div>
 

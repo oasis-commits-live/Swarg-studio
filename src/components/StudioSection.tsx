@@ -124,10 +124,10 @@ export function StudioSection() {
                 Open roles at Swarg
               </a>
               <a
-                href="mailto:press@swarg.studio"
+                href="mailto:studioswarg@gmail.com"
                 className="text-[#CBB692] hover:text-[#F6E9CE] transition-colors"
               >
-                press@swarg.studio
+                studioswarg@gmail.com
               </a>
             </div>
           </div>
