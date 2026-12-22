@@ -8,6 +8,7 @@ import {
   clampUnit,
   computeStackedDeckCardState,
 } from '../utils/craftScroll';
+import { SectionShareLink } from './SectionShareLink';
 
 export function StudioCraftSection() {
   const [brokenIds, setBrokenIds] = useState<Record<string, boolean>>({});
@@ -67,9 +68,16 @@ export function StudioCraftSection() {
         {/* Bold, unmistakable section header */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-[14px] font-semibold tracking-[0.02em] text-[#D93829]">
-              Craft and process
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-[14px] font-semibold tracking-[0.02em] text-[#D93829]">
+                Craft and process
+              </p>
+              <SectionShareLink
+                route="home"
+                sectionId="how-we-build"
+                label="Craft & Process"
+              />
+            </div>
             <h2
               id="studio-craft-heading"
               className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.2rem,4.3vw,3.75rem)] font-normal leading-[1.52] tracking-[0.02em] text-[#141413] text-balance"
@@ -280,12 +288,22 @@ export function StudioCraftSection() {
         </div>
 
         {/* Vertical Expanding Hover-Accordion Production Flow */}
-        <div className="mt-24 border-t border-[#141413]/15 pt-14 lg:mt-28 lg:pt-16">
+        <div
+          id="production-flow"
+          className="mt-24 scroll-mt-20 border-t border-[#141413]/15 pt-14 lg:mt-28 lg:pt-16"
+        >
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-[14px] font-semibold tracking-[0.02em] text-[#D93829]">
-                Production flow
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-[14px] font-semibold tracking-[0.02em] text-[#D93829]">
+                  Production flow
+                </p>
+                <SectionShareLink
+                  route="home"
+                  sectionId="production-flow"
+                  label="Production Flow"
+                />
+              </div>
               <h3 className="mt-2.5 font-[family-name:var(--font-studio-display)] text-[clamp(2rem,3.6vw,3.15rem)] font-normal leading-[1.5] tracking-[0.02em] text-[#141413]">
                 From spark to final build
               </h3>

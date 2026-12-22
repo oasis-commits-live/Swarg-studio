@@ -89,9 +89,10 @@ export function StudioManifestoScroll() {
 
   return (
     <section
+      id="manifesto"
       ref={sectionRef}
       aria-label="Studio statement"
-      className="bg-[#F5F4EF] py-24 sm:py-36 lg:py-44"
+      className="scroll-mt-16 bg-[#F5F4EF] py-24 sm:py-36 lg:py-44"
     >
       <div className="mx-auto max-w-[1040px] px-5 text-center sm:px-10">
         <p className="font-[family-name:var(--font-studio)] text-[clamp(1.75rem,3.8vw,3.15rem)] font-medium leading-[1.2] tracking-[-0.025em] text-[#141413] text-balance">

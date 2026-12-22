@@ -3,6 +3,7 @@ import { ChakraWheelIcon } from './AncientIcons';
 interface StudioFooterProps {
   onNavigateSection: (sectionId: string) => void;
   onBackToStudio?: () => void;
+  onOpenCms?: () => void;
 }
 
 const SATYUGA_FOOTER_LINKS = [
@@ -19,6 +20,7 @@ const SATYUGA_FOOTER_LINKS = [
 export function StudioFooter({
   onNavigateSection,
   onBackToStudio,
+  onOpenCms,
 }: StudioFooterProps) {
   const handleLink = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -70,6 +72,18 @@ export function StudioFooter({
                 {link.label}
               </a>
             ))}
+            <a
+              href="#/cms"
+              onClick={(e) => {
+                if (onOpenCms) {
+                  e.preventDefault();
+                  onOpenCms();
+                }
+              }}
+              className="hover:text-[#F7C664] transition-colors"
+            >
+              Site links (CMS)
+            </a>
             <a
               href="mailto:studioswarg@gmail.com"
               className="hover:text-[#F7C664] transition-colors"

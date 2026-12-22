@@ -18,42 +18,55 @@ import { RealmsSection } from './components/RealmsSection';
 import { StudioSection } from './components/StudioSection';
 import { UpdatesSection } from './components/UpdatesSection';
 import { StudioFooter } from './components/StudioFooter';
+import { SiteCmsPage } from './components/SiteCmsPage';
 import { ArrowRouteTransition } from './components/ArrowRouteTransition';
 import type { TransitionDirection } from './utils/arrowTransition';
 import {
   getRouteHash,
   getRouteTitle,
-  parseStudioRoute,
+  parseStudioTarget,
   type StudioRoute,
+  type StudioTarget,
 } from './utils/studioRouter';
 
-function readCurrentRoute(): StudioRoute {
-  if (typeof window === 'undefined') return 'home';
-  return parseStudioRoute(window.location.pathname, window.location.hash);
+function readCurrentTarget(): StudioTarget {
+  if (typeof window === 'undefined') return { route: 'home', sectionId: null };
+  return parseStudioTarget(window.location.pathname, window.location.hash);
 }
 
 interface ActiveTransition {
   triggerId: number;
   direction: TransitionDirection;
   targetRoute: StudioRoute;
+  targetSectionId: string | null;
 }
 
 export default function App() {
-  const [route, setRoute] = useState<StudioRoute>(readCurrentRoute);
-  const [gateOpened, setGateOpened] = useState(false);
+  const initialTarget = readCurrentTarget();
+  const [route, setRoute] = useState<StudioRoute>(initialTarget.route);
+  const [pendingSectionId, setPendingSectionId] = useState<string | null>(
+    initialTarget.sectionId,
+  );
+  const [gateOpened, setGateOpened] = useState(
+    initialTarget.route === 'satyuga' && Boolean(initialTarget.sectionId),
+  );
   const [waitlistEmail, setWaitlistEmail] = useState<string | null>(null);
   const [transition, setTransition] = useState<ActiveTransition | null>(null);
   const transitionRef = useRef<ActiveTransition | null>(null);
   const triggerCounterRef = useRef(0);
 
+  // Sync route and optional deep-link section whenever hash/history changes
   useEffect(() => {
     const syncRoute = () => {
-      const next = readCurrentRoute();
+      const next = readCurrentTarget();
       transitionRef.current = null;
       setTransition(null);
-      setRoute(next);
-      setGateOpened(false);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      setRoute(next.route);
+      setPendingSectionId(next.sectionId);
+      setGateOpened(next.route === 'satyuga' && Boolean(next.sectionId));
+      if (!next.sectionId) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
     };
     window.addEventListener('hashchange', syncRoute);
     window.addEventListener('popstate', syncRoute);
@@ -62,6 +75,35 @@ export default function App() {
       window.removeEventListener('popstate', syncRoute);
     };
   }, []);
+
+  // Scroll cleanly to any pending deep-linked section after route renders
+  useEffect(() => {
+    if (!pendingSectionId || route === 'cms') return;
+    if (pendingSectionId === 'top' || pendingSectionId === 'gateway') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      setPendingSectionId(null);
+      return;
+    }
+
+    let rafId = 0;
+    let attempts = 0;
+    const tryScroll = () => {
+      const el = document.getElementById(pendingSectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+        setPendingSectionId(null);
+        return;
+      }
+      attempts += 1;
+      if (attempts < 12) {
+        rafId = requestAnimationFrame(tryScroll);
+      } else {
+        setPendingSectionId(null);
+      }
+    };
+    rafId = requestAnimationFrame(tryScroll);
+    return () => cancelAnimationFrame(rafId);
+  }, [route, pendingSectionId]);
 
   useEffect(() => {
     document.title = getRouteTitle(route);
@@ -74,39 +116,62 @@ export default function App() {
     document.body.style.color = fg;
   }, [route]);
 
-  const commitRoute = useCallback((nextRoute: StudioRoute) => {
-    const nextHash = getRouteHash(nextRoute);
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
-    }
-    setRoute(nextRoute);
-    setGateOpened(false);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, []);
+  const commitRoute = useCallback(
+    (nextRoute: StudioRoute, nextSectionId: string | null = null) => {
+      const nextHash = getRouteHash(nextRoute, nextSectionId);
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+      setRoute(nextRoute);
+      setPendingSectionId(nextSectionId);
+      setGateOpened(nextRoute === 'satyuga' && Boolean(nextSectionId));
+      if (!nextSectionId || nextSectionId === 'top' || nextSectionId === 'gateway') {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    },
+    [],
+  );
 
   const navigateWithArrow = useCallback(
-    (nextRoute: StudioRoute) => {
+    (nextRoute: StudioRoute, nextSectionId: string | null = null) => {
       if (transitionRef.current) return;
       if (nextRoute === route) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const nextHash = getRouteHash(nextRoute, nextSectionId);
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash);
+        }
+        if (!nextSectionId || nextSectionId === 'top' || nextSectionId === 'gateway') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const el = document.getElementById(nextSectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         return;
       }
+
+      // Skip full arrow transition when visiting/leaving the lightweight CMS page
+      if (nextRoute === 'cms' || route === 'cms') {
+        commitRoute(nextRoute, nextSectionId);
+        return;
+      }
+
       const direction: TransitionDirection = nextRoute === 'satyuga' ? 'up' : 'down';
       const nextTransition: ActiveTransition = {
         triggerId: ++triggerCounterRef.current,
         direction,
         targetRoute: nextRoute,
+        targetSectionId: nextSectionId,
       };
       transitionRef.current = nextTransition;
       setTransition(nextTransition);
     },
-    [route],
+    [route, commitRoute],
   );
 
   const handleTransitionSwap = useCallback(() => {
     const current = transitionRef.current;
     if (!current) return;
-    commitRoute(current.targetRoute);
+    commitRoute(current.targetRoute, current.targetSectionId);
   }, [commitRoute]);
 
   const handleTransitionComplete = useCallback(() => {
@@ -115,28 +180,49 @@ export default function App() {
   }, []);
 
   const openSatyuga = useCallback(
-    () => navigateWithArrow('satyuga'),
+    () => navigateWithArrow('satyuga', null),
     [navigateWithArrow],
   );
   const openStudioHome = useCallback(
-    () => navigateWithArrow('home'),
+    () => navigateWithArrow('home', null),
+    [navigateWithArrow],
+  );
+  const openCms = useCallback(
+    () => navigateWithArrow('cms', null),
+    [navigateWithArrow],
+  );
+  const openDirectoryTarget = useCallback(
+    (targetRoute: StudioRoute, targetSectionId: string | null) =>
+      navigateWithArrow(targetRoute, targetSectionId),
     [navigateWithArrow],
   );
 
-  const scrollToSection = useCallback((sectionId: string) => {
-    if (sectionId === 'gateway' || sectionId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
+  const scrollToSection = useCallback(
+    (sectionId: string) => {
+      const nextHash = getRouteHash(route, sectionId);
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, '', nextHash);
+      }
+      if (sectionId === 'gateway' || sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [route],
+  );
 
   return (
     <>
-      {route === 'satyuga' ? (
+      {route === 'cms' ? (
+        <SiteCmsPage
+          onOpenTarget={openDirectoryTarget}
+          onBackHome={openStudioHome}
+        />
+      ) : route === 'satyuga' ? (
         <div className="satyuga-theme min-h-screen bg-[#090705] text-[#F6E9CE] font-[family-name:var(--font-serif)]">
           <StudioNavbar
             visible={gateOpened}
@@ -162,6 +248,7 @@ export default function App() {
           <StudioFooter
             onNavigateSection={scrollToSection}
             onBackToStudio={openStudioHome}
+            onOpenCms={openCms}
           />
         </div>
       ) : (
@@ -189,6 +276,7 @@ export default function App() {
           <StudioCorpFooter
             onNavigateSection={scrollToSection}
             onOpenSatyuga={openSatyuga}
+            onOpenCms={openCms}
           />
         </div>
       )}

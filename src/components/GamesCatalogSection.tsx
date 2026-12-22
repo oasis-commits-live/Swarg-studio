@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { STUDIO_PRODUCTS } from '../data/studioData';
+import { SectionShareLink } from './SectionShareLink';
 
 interface GamesCatalogSectionProps {
   onNavigateSection: (sectionId: string) => void;
@@ -22,9 +23,12 @@ export function GamesCatalogSection({
         {/* Clear high-contrast editorial section heading */}
         <div className="flex flex-col gap-5 border-t border-[#141413]/15 pt-12 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[14px] font-semibold tracking-[0.02em] text-[#D93829]">
-              Our games
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-[14px] font-semibold tracking-[0.02em] text-[#D93829]">
+                Our games
+              </p>
+              <SectionShareLink route="home" sectionId="products" label="Our Games" />
+            </div>
             <h2
               id="studio-products-heading"
               className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.2rem,4.4vw,3.85rem)] font-normal leading-[1.5] tracking-[0.02em] text-[#141413] text-balance"

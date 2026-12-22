@@ -12,8 +12,9 @@ export function StudioArtworkBand() {
 
   return (
     <section
+      id="artwork"
       aria-label="Swarg Studios featured artwork"
-      className="bg-[#F5F4EF] pt-12 pb-0 sm:pt-16 lg:pt-20"
+      className="scroll-mt-16 bg-[#F5F4EF] pt-12 pb-0 sm:pt-16 lg:pt-20"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-14">
         <div className="overflow-hidden rounded-[16px] sm:rounded-[22px] border border-[#141413]/10 bg-[#140F0B]">

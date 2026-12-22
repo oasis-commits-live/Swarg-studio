@@ -90,9 +90,10 @@ export function ManifestoSection() {
 
   return (
     <section
+      id="satyuga-manifesto"
       ref={sectionRef}
       aria-label="About Satyuga"
-      className="relative overflow-hidden bg-[#090705] py-24 sm:py-36"
+      className="scroll-mt-16 relative overflow-hidden bg-[#090705] py-24 sm:py-36"
     >
       <div className="relative mx-auto max-w-[1160px] px-6 py-10 sm:px-14 sm:py-16">
         {/* Scroll-driven animatic mandala & carved corner filigrees */}

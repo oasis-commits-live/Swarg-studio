@@ -4,11 +4,13 @@ import indiaGlobeArtwork from '../assets/images/swarg_india_globe_footer_1797919
 interface StudioCorpFooterProps {
   onNavigateSection: (sectionId: string) => void;
   onOpenSatyuga: () => void;
+  onOpenCms?: () => void;
 }
 
 export function StudioCorpFooter({
   onNavigateSection,
   onOpenSatyuga,
+  onOpenCms,
 }: StudioCorpFooterProps) {
   const [globeBroken, setGlobeBroken] = useState(false);
 
@@ -148,6 +150,18 @@ export function StudioCorpFooter({
                   className="hover:text-[#FFFBF2] transition-colors"
                 >
                   Back to top
+                </a>
+                <a
+                  href="#/cms"
+                  onClick={(e) => {
+                    if (onOpenCms) {
+                      e.preventDefault();
+                      onOpenCms();
+                    }
+                  }}
+                  className="hover:text-[#E8B24B] transition-colors"
+                >
+                  Site links (CMS)
                 </a>
               </nav>
             </div>

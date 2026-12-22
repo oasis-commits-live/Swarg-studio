@@ -4,6 +4,7 @@ import {
   HWC_SPECS,
 } from '../data/studioData';
 import { cycleShowcaseIndex } from '../utils/satyugaShowcase';
+import { SectionShareLink } from './SectionShareLink';
 
 export function HandleWithCareSection() {
   const [activeShotIndex, setActiveShotIndex] = useState(0);
@@ -57,9 +58,17 @@ export function HandleWithCareSection() {
         {/* Flashy game-release keynote opener */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-[14px] font-semibold tracking-[0.02em] text-[#E8B229]">
-              Coming soon on itch.io · Physics-based rage platformer
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-[14px] font-semibold tracking-[0.02em] text-[#E8B229]">
+                Coming soon on itch.io · Physics-based rage platformer
+              </p>
+              <SectionShareLink
+                route="home"
+                sectionId="handle-with-care"
+                label="Handle With Care"
+                tone="dark"
+              />
+            </div>
             <h2
               id="hwc-title"
               className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.5rem,5.8vw,5.2rem)] font-normal leading-[1.48] tracking-[0.02em] text-white"
@@ -136,9 +145,17 @@ export function HandleWithCareSection() {
         <div id="hwc-gallery" className="mt-24 scroll-mt-24 lg:mt-32">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[14px] font-semibold tracking-[0.02em] text-[#E8B229]">
-                In-game moments
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-[14px] font-semibold tracking-[0.02em] text-[#E8B229]">
+                  In-game moments
+                </p>
+                <SectionShareLink
+                  route="home"
+                  sectionId="hwc-gallery"
+                  label="Handle With Care Screenshots"
+                  tone="dark"
+                />
+              </div>
               <h3 className="mt-2 font-[family-name:var(--font-studio-display)] text-[clamp(2rem,3.6vw,3.15rem)] font-normal leading-[1.5] tracking-[0.02em] text-white">
                 Captured straight from the run
               </h3>

@@ -3,8 +3,9 @@ import { STUDIO_PROOF_METRICS } from '../data/agencyData';
 export function StudioProofSection() {
   return (
     <section
+      id="satyuga-proof"
       aria-labelledby="proof-heading"
-      className="bg-[#090705] py-20 sm:py-28"
+      className="scroll-mt-16 bg-[#090705] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
         <div className="max-w-3xl">
