@@ -72,7 +72,7 @@ export function StudioCraftSection() {
             </p>
             <h2
               id="studio-craft-heading"
-              className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.2rem,4.3vw,3.75rem)] font-normal leading-[1.2] tracking-[0.01em] text-[#141413] text-balance"
+              className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.2rem,4.3vw,3.75rem)] font-normal leading-[1.52] tracking-[0.02em] text-[#141413] text-balance"
             >
               Original art styles and mechanics earned through research
             </h2>
@@ -202,7 +202,7 @@ export function StudioCraftSection() {
                               </span>
                             </div>
 
-                            <h4 className="mt-7 font-[family-name:var(--font-studio-display)] text-[22px] font-normal leading-[1.4] tracking-[0.015em] text-[#141413] lg:text-[25px]">
+                            <h4 className="mt-7 font-[family-name:var(--font-studio-display)] text-[22px] font-normal leading-[1.52] tracking-[0.02em] text-[#141413] lg:text-[25px]">
                               {pillar.title}
                             </h4>
 
@@ -237,7 +237,7 @@ export function StudioCraftSection() {
             <p className="text-[14px] font-semibold tracking-[0.02em] text-[#D93829]">
               How we think
             </p>
-            <h3 className="mt-2 font-[family-name:var(--font-studio-display)] text-[2rem] font-normal leading-[1.22] tracking-[0.01em] text-[#141413]">
+            <h3 className="mt-2 font-[family-name:var(--font-studio-display)] text-[2rem] font-normal leading-[1.5] tracking-[0.02em] text-[#141413]">
               What drives every build
             </h3>
 
@@ -256,7 +256,7 @@ export function StudioCraftSection() {
                       {pillar.label}
                     </span>
                   </div>
-                  <h4 className="mt-5 font-[family-name:var(--font-studio-display)] text-[20px] font-normal leading-[1.4] tracking-[0.015em] text-[#141413]">
+                  <h4 className="mt-5 font-[family-name:var(--font-studio-display)] text-[20px] font-normal leading-[1.52] tracking-[0.02em] text-[#141413]">
                     {pillar.title}
                   </h4>
                   <p className="mt-3 text-[15px] leading-[1.64] text-[#353430]">
@@ -286,7 +286,7 @@ export function StudioCraftSection() {
               <p className="text-[14px] font-semibold tracking-[0.02em] text-[#D93829]">
                 Production flow
               </p>
-              <h3 className="mt-2.5 font-[family-name:var(--font-studio-display)] text-[clamp(2rem,3.6vw,3.15rem)] font-normal leading-[1.2] tracking-[0.01em] text-[#141413]">
+              <h3 className="mt-2.5 font-[family-name:var(--font-studio-display)] text-[clamp(2rem,3.6vw,3.15rem)] font-normal leading-[1.5] tracking-[0.02em] text-[#141413]">
                 From spark to final build
               </h3>
             </div>
@@ -377,7 +377,7 @@ export function StudioCraftSection() {
                       <p className="font-[family-name:var(--font-mono)] text-[13px] font-semibold text-[#E8B229] tabular-nums">
                         Stage {phase.step} / 0{STUDIO_PIPELINE_STEPS.length}
                       </p>
-                      <h4 className="mt-2 font-[family-name:var(--font-studio-display)] text-[clamp(1.6rem,2.4vw,2.2rem)] font-normal leading-[1.28] tracking-[0.01em] text-white whitespace-nowrap">
+                      <h4 className="mt-2 font-[family-name:var(--font-studio-display)] text-[clamp(1.6rem,2.4vw,2.2rem)] font-normal leading-[1.48] tracking-[0.02em] text-white whitespace-nowrap">
                         {phase.name}
                       </h4>
                       <p className="mt-2 text-[15px] font-semibold text-[#EAE8E0]">
@@ -437,7 +437,7 @@ export function StudioCraftSection() {
                             {isOpen ? 'Open' : 'Tap to expand'}
                           </span>
                         </div>
-                        <p className="mt-1 font-[family-name:var(--font-studio-display)] text-[19px] font-normal leading-[1.3] tracking-[0.01em] text-white">
+                        <p className="mt-1 font-[family-name:var(--font-studio-display)] text-[19px] font-normal leading-[1.5] tracking-[0.02em] text-white">
                           {phase.name}
                         </p>
                         {isOpen && (

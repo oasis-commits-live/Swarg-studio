@@ -62,7 +62,7 @@ export function HandleWithCareSection() {
             </p>
             <h2
               id="hwc-title"
-              className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.5rem,5.8vw,5.2rem)] font-normal leading-[1.16] tracking-[0.01em] text-white"
+              className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.5rem,5.8vw,5.2rem)] font-normal leading-[1.48] tracking-[0.02em] text-white"
             >
               Handle With Care<span className="font-[family-name:var(--font-studio)] font-bold text-[#E8B229]">.</span>
             </h2>
@@ -139,7 +139,7 @@ export function HandleWithCareSection() {
               <p className="text-[14px] font-semibold tracking-[0.02em] text-[#E8B229]">
                 In-game moments
               </p>
-              <h3 className="mt-2 font-[family-name:var(--font-studio-display)] text-[clamp(2rem,3.6vw,3.15rem)] font-normal leading-[1.2] tracking-[0.01em] text-white">
+              <h3 className="mt-2 font-[family-name:var(--font-studio-display)] text-[clamp(2rem,3.6vw,3.15rem)] font-normal leading-[1.5] tracking-[0.02em] text-white">
                 Captured straight from the run
               </h3>
             </div>

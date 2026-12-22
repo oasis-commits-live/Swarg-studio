@@ -27,7 +27,7 @@ export function GamesCatalogSection({
             </p>
             <h2
               id="studio-products-heading"
-              className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.2rem,4.4vw,3.85rem)] font-normal leading-[1.18] tracking-[0.01em] text-[#141413] text-balance"
+              className="mt-3 font-[family-name:var(--font-studio-display)] text-[clamp(2.2rem,4.4vw,3.85rem)] font-normal leading-[1.5] tracking-[0.02em] text-[#141413] text-balance"
             >
               Made for the fun of playing
             </h2>
@@ -102,7 +102,7 @@ export function GamesCatalogSection({
                     <span>{product.status}</span>
                   </div>
 
-                  <h3 className="mt-4 font-[family-name:var(--font-studio-display)] text-[clamp(1.9rem,3.4vw,3rem)] font-normal leading-[1.18] tracking-[0.01em] text-[#141413]">
+                  <h3 className="mt-4 font-[family-name:var(--font-studio-display)] text-[clamp(1.9rem,3.4vw,3rem)] font-normal leading-[1.5] tracking-[0.02em] text-[#141413]">
                     {product.title}
                   </h3>
 

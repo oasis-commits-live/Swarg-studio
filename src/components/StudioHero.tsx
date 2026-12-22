@@ -50,8 +50,8 @@ export function StudioHero({
       {/* Grounded editorial hero masthead anchored cleanly along the lower viewport */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-32 pb-10 sm:px-10 sm:pb-12 lg:px-14 lg:pb-14">
         <div className="max-w-4xl">
-          <h1 className="font-[family-name:var(--font-studio-display)] font-normal tracking-[0.02em] text-[#FFFBF2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-            <span className="block text-[clamp(2.55rem,8vw,7.4rem)] leading-[1.12] text-balance">
+          <h1 className="font-[family-name:var(--font-studio-display)] font-normal tracking-[0.025em] text-[#FFFBF2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+            <span className="block text-[clamp(2.55rem,8vw,7.4rem)] leading-[1.48] text-balance">
               Swarg Studios
             </span>
           </h1>

@@ -42,7 +42,7 @@ export function StudioCorpFooter({
 
             <h2
               id="footer-global-heading"
-              className="mt-4 font-[family-name:var(--font-studio-display)] text-[clamp(2.25rem,4.4vw,4rem)] font-normal leading-[1.16] tracking-[0.01em] text-[#FFFBF2] text-balance"
+              className="mt-4 font-[family-name:var(--font-studio-display)] text-[clamp(2.25rem,4.4vw,4rem)] font-normal leading-[1.5] tracking-[0.02em] text-[#FFFBF2] text-balance"
             >
               Made in India
               <span className="font-[family-name:var(--font-studio)] font-semibold text-[#E8B24B]">
@@ -55,8 +55,8 @@ export function StudioCorpFooter({
             </h2>
 
             <p className="mt-6 max-w-lg text-[16px] leading-[1.7] text-[#C8C3B8]">
-              Swarg Studios ships original games straight out of India — built
-              from our own craft, stories, and relentless playtesting for
+              An independent game studio rooted in India — creating original
+              worlds, thoughtful mechanics, and memorable experiences for
               players everywhere.
             </p>
 
@@ -81,11 +81,11 @@ export function StudioCorpFooter({
             <div className="relative w-full max-w-[460px] aspect-square overflow-hidden">
               {globeBroken ? (
                 <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-[#E8B24B]/30 bg-[#14100B] p-8 text-center">
-                  <p className="font-[family-name:var(--font-studio-display)] text-2xl text-[#E8B24B]">
+                  <p className="font-[family-name:var(--font-studio-display)] text-2xl leading-[1.5] text-[#E8B24B]">
                     India → Globe
                   </p>
                   <p className="mt-2 text-[14px] text-[#A9A499]">
-                    Original games shipping worldwide
+                    Original games crafted in India
                   </p>
                 </div>
               ) : (
@@ -181,11 +181,17 @@ export function StudioCorpFooter({
         <div className="mt-16 pb-3 sm:mt-20">
           <p
             aria-hidden="true"
-            className="font-[family-name:var(--font-studio-display)] text-[clamp(1.65rem,7.2vw,7.4rem)] font-normal leading-[1.18] tracking-[0.015em] text-[#FFFBF2] select-none whitespace-nowrap"
+            className="font-[family-name:var(--font-studio-display)] text-[clamp(1.65rem,7.2vw,7.4rem)] font-normal leading-[1.42] tracking-[0.02em] text-[#FFFBF2] select-none whitespace-nowrap"
           >
             Swarg Studios
             <span className="font-[family-name:var(--font-studio)] font-bold text-[#D93829]">
               .
+            </span>
+          </p>
+          <p className="mt-3 text-[15px] font-medium tracking-[0.01em] text-[#C8C3B8] sm:text-[17px]">
+            Made in India{' '}
+            <span role="img" aria-label="India">
+              🇮🇳
             </span>
           </p>
         </div>
