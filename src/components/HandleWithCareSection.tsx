@@ -4,13 +4,20 @@ import {
   HWC_SPECS,
 } from '../data/studioData';
 import { cycleShowcaseIndex } from '../utils/satyugaShowcase';
+import {
+  COOKIE_NAMES,
+  readPreferenceCookie,
+  writePreferenceCookie,
+} from '../utils/cookies';
 import { SectionShareLink } from './SectionShareLink';
 
 export function HandleWithCareSection() {
   const [activeShotIndex, setActiveShotIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [brokenIds, setBrokenIds] = useState<Record<string, boolean>>({});
-  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [videoPlaying, setVideoPlaying] = useState(() => {
+    return readPreferenceCookie(COOKIE_NAMES.hwcAutoplay) !== 'paused';
+  });
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const activeShot = HWC_SCREENSHOTS[activeShotIndex];
@@ -36,15 +43,25 @@ export function HandleWithCareSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxIndex]);
 
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (!videoPlaying) {
+      el.pause();
+    }
+  }, [videoPlaying]);
+
   const togglePlayback = () => {
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
       el.play().catch(() => {});
       setVideoPlaying(true);
+      writePreferenceCookie(COOKIE_NAMES.hwcAutoplay, 'playing');
     } else {
       el.pause();
       setVideoPlaying(false);
+      writePreferenceCookie(COOKIE_NAMES.hwcAutoplay, 'paused');
     }
   };
 

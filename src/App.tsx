@@ -19,7 +19,15 @@ import { StudioSection } from './components/StudioSection';
 import { UpdatesSection } from './components/UpdatesSection';
 import { StudioFooter } from './components/StudioFooter';
 import { SiteCmsPage } from './components/SiteCmsPage';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { CookiePreferencesModal } from './components/CookiePreferencesModal';
 import { ArrowRouteTransition } from './components/ArrowRouteTransition';
+import {
+  createCookieConsent,
+  readCookieConsent,
+  saveCookieConsent,
+  type CookieConsent,
+} from './utils/cookies';
 import type { TransitionDirection } from './utils/arrowTransition';
 import {
   getRouteHash,
@@ -51,9 +59,27 @@ export default function App() {
     initialTarget.route === 'satyuga' && Boolean(initialTarget.sectionId),
   );
   const [waitlistEmail, setWaitlistEmail] = useState<string | null>(null);
+  const [cookieConsent, setCookieConsent] = useState<CookieConsent | null>(
+    readCookieConsent,
+  );
+  const [cookieModalOpen, setCookieModalOpen] = useState(false);
   const [transition, setTransition] = useState<ActiveTransition | null>(null);
   const transitionRef = useRef<ActiveTransition | null>(null);
   const triggerCounterRef = useRef(0);
+
+  const applyCookieConsent = useCallback(
+    (preferences: boolean, analytics: boolean) => {
+      const next = createCookieConsent(preferences, analytics);
+      saveCookieConsent(next);
+      setCookieConsent(next);
+      setCookieModalOpen(false);
+    },
+    [],
+  );
+
+  const openCookieSettings = useCallback(() => {
+    setCookieModalOpen(true);
+  }, []);
 
   // Sync route and optional deep-link section whenever hash/history changes
   useEffect(() => {
@@ -221,6 +247,7 @@ export default function App() {
         <SiteCmsPage
           onOpenTarget={openDirectoryTarget}
           onBackHome={openStudioHome}
+          onOpenCookieSettings={openCookieSettings}
         />
       ) : route === 'satyuga' ? (
         <div className="satyuga-theme min-h-screen bg-[#090705] text-[#F6E9CE] font-[family-name:var(--font-serif)]">
@@ -249,6 +276,7 @@ export default function App() {
             onNavigateSection={scrollToSection}
             onBackToStudio={openStudioHome}
             onOpenCms={openCms}
+            onOpenCookieSettings={openCookieSettings}
           />
         </div>
       ) : (
@@ -277,9 +305,27 @@ export default function App() {
             onNavigateSection={scrollToSection}
             onOpenSatyuga={openSatyuga}
             onOpenCms={openCms}
+            onOpenCookieSettings={openCookieSettings}
           />
         </div>
       )}
+
+      {cookieConsent === null && !cookieModalOpen && (
+        <CookieConsentBanner
+          tone={route === 'satyuga' ? 'satyuga' : 'studio'}
+          onAcceptAll={() => applyCookieConsent(true, true)}
+          onEssentialOnly={() => applyCookieConsent(false, false)}
+          onManage={openCookieSettings}
+        />
+      )}
+
+      <CookiePreferencesModal
+        open={cookieModalOpen}
+        tone={route === 'satyuga' ? 'satyuga' : 'studio'}
+        initialConsent={cookieConsent}
+        onSave={applyCookieConsent}
+        onClose={() => setCookieModalOpen(false)}
+      />
 
       {transition && (
         <ArrowRouteTransition

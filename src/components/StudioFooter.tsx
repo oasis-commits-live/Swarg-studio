@@ -4,6 +4,7 @@ interface StudioFooterProps {
   onNavigateSection: (sectionId: string) => void;
   onBackToStudio?: () => void;
   onOpenCms?: () => void;
+  onOpenCookieSettings?: () => void;
 }
 
 const SATYUGA_FOOTER_LINKS = [
@@ -21,6 +22,7 @@ export function StudioFooter({
   onNavigateSection,
   onBackToStudio,
   onOpenCms,
+  onOpenCookieSettings,
 }: StudioFooterProps) {
   const handleLink = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -95,7 +97,18 @@ export function StudioFooter({
 
         <div className="mt-14 flex flex-col justify-between gap-4 border-t border-[#F6E9CE]/10 pt-6 text-xs text-[#786955] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Swarg Studios. All rights reserved.</p>
-          <p>Work in progress · Experience Bharat&apos;s history through gaming.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {onOpenCookieSettings && (
+              <button
+                type="button"
+                onClick={onOpenCookieSettings}
+                className="text-[#CBB692] hover:text-[#F7C664] transition-colors cursor-pointer"
+              >
+                Cookie settings
+              </button>
+            )}
+            <p>Work in progress · Experience Bharat&apos;s history through gaming.</p>
+          </div>
         </div>
       </div>
     </footer>

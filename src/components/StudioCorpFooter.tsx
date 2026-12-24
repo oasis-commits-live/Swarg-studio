@@ -5,12 +5,14 @@ interface StudioCorpFooterProps {
   onNavigateSection: (sectionId: string) => void;
   onOpenSatyuga: () => void;
   onOpenCms?: () => void;
+  onOpenCookieSettings?: () => void;
 }
 
 export function StudioCorpFooter({
   onNavigateSection,
   onOpenSatyuga,
   onOpenCms,
+  onOpenCookieSettings,
 }: StudioCorpFooterProps) {
   const [globeBroken, setGlobeBroken] = useState(false);
 
@@ -212,7 +214,18 @@ export function StudioCorpFooter({
 
         <div className="mt-6 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 text-[13px] text-[#8F8B81] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Swarg Studios. All rights reserved.</p>
-          <p>Making games from India for the globe</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {onOpenCookieSettings && (
+              <button
+                type="button"
+                onClick={onOpenCookieSettings}
+                className="text-[#A9A499] hover:text-[#E8B24B] transition-colors cursor-pointer"
+              >
+                Cookie settings
+              </button>
+            )}
+            <p>Making games from India for the globe</p>
+          </div>
         </div>
       </div>
     </footer>

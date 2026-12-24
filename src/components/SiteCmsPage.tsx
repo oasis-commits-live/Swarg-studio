@@ -5,18 +5,38 @@ import {
   type SiteDirectoryEntry,
 } from '../data/siteDirectory';
 import { copyTextToClipboard, getShareableLink } from '../utils/copyLink';
+import {
+  COOKIE_NAMES,
+  readPreferenceCookie,
+  writePreferenceCookie,
+} from '../utils/cookies';
 import type { StudioRoute } from '../utils/studioRouter';
 
 interface SiteCmsPageProps {
   onOpenTarget: (route: StudioRoute, sectionId: string | null) => void;
   onBackHome: () => void;
+  onOpenCookieSettings: () => void;
 }
 
 type SiteFilter = 'all' | 'home' | 'satyuga';
 
-export function SiteCmsPage({ onOpenTarget, onBackHome }: SiteCmsPageProps) {
-  const [siteFilter, setSiteFilter] = useState<SiteFilter>('all');
+export function SiteCmsPage({
+  onOpenTarget,
+  onBackHome,
+  onOpenCookieSettings,
+}: SiteCmsPageProps) {
+  const [siteFilter, setSiteFilter] = useState<SiteFilter>(() => {
+    const saved = readPreferenceCookie(COOKIE_NAMES.cmsFilter);
+    return saved === 'home' || saved === 'satyuga' || saved === 'all'
+      ? saved
+      : 'all';
+  });
   const [query, setQuery] = useState('');
+
+  const handleSelectFilter = (next: SiteFilter) => {
+    setSiteFilter(next);
+    writePreferenceCookie(COOKIE_NAMES.cmsFilter, next);
+  };
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -157,7 +177,7 @@ export function SiteCmsPage({ onOpenTarget, onBackHome }: SiteCmsPageProps) {
                   role="tab"
                   type="button"
                   aria-selected={active}
-                  onClick={() => setSiteFilter(tab.key)}
+                  onClick={() => handleSelectFilter(tab.key)}
                   className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     active
                       ? 'border-[#141413] bg-[#141413] text-[#F5F4EF]'
@@ -202,7 +222,7 @@ export function SiteCmsPage({ onOpenTarget, onBackHome }: SiteCmsPageProps) {
               type="button"
               onClick={() => {
                 setQuery('');
-                setSiteFilter('all');
+                handleSelectFilter('all');
               }}
               className="mt-4 inline-flex h-10 items-center rounded-full border border-[#141413]/20 px-5 text-[13px] font-semibold text-[#141413] hover:border-[#141413] cursor-pointer"
             >
@@ -285,6 +305,19 @@ export function SiteCmsPage({ onOpenTarget, onBackHome }: SiteCmsPageProps) {
           </div>
         )}
       </main>
+
+      <footer className="border-t border-[#141413]/12 bg-[#F5F4EF]">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-5 py-6 text-[13px] text-[#5C5B55] sm:flex-row sm:items-center sm:px-10 lg:px-14">
+          <p>© 2026 Swarg Studios. Made in India 🇮🇳</p>
+          <button
+            type="button"
+            onClick={onOpenCookieSettings}
+            className="font-medium text-[#141413] underline underline-offset-4 hover:text-[#D93829] transition-colors cursor-pointer"
+          >
+            Cookie settings
+          </button>
+        </div>
+      </footer>
     </div>
   );
 }
